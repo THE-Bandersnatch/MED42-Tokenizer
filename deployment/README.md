@@ -2,8 +2,8 @@
 # Deployment Guide (BSC Testnet)
 
 This guide explains how to deploy and verify `MED42MultiSigToken` on BSC Testnet using your repository layout:
-- `code/` for contracts, scripts and tests
-- `deployment/` for `hardhat.config.ts`
+- `code/` for contracts, scripts, tests, and active Hardhat config
+- `deployment/` for deployment documentation
 
 ## Prerequisites
 1. Use a wallet dedicated to testing (MetaMask recommended).
@@ -26,7 +26,7 @@ Run from `code/`:
 npm install
 ```
 
-If this is a fresh setup, install required packages:
+Install required packages:
 
 ```bash
 npm install @openzeppelin/contracts dotenv @nomicfoundation/hardhat-toolbox
@@ -37,15 +37,15 @@ npm install -D @typechain/hardhat @typechain/ethers-v6 typechain typescript ts-n
 Run from `code/`:
 
 ```bash
-npx hardhat compile --config ../deployment/hardhat.config.ts
-npx hardhat test --config ../deployment/hardhat.config.ts
+npm run compile
+npm test
 ```
 
 ## Deploy to BSC Testnet
 Run from `code/`:
 
 ```bash
-npx hardhat run scripts/deploy.ts --network bscTestnet --config ../deployment/hardhat.config.ts
+npm run deploy:bscTestnet
 ```
 
 Expected output contains:
@@ -60,7 +60,7 @@ Save both values for README and verification.
 Run from `code/`:
 
 ```bash
-npx hardhat verify --network bscTestnet --config ../deployment/hardhat.config.ts <CONTRACT_ADDRESS> <OWNER_ADDRESS>
+npm run verify:bscTestnet -- <CONTRACT_ADDRESS> <OWNER_ADDRESS>
 ```
 
 After success, BscScan will show your verified source code.

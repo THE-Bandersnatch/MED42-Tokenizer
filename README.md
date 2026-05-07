@@ -31,8 +31,8 @@
 2. Ensure your deployer wallet has test BNB (faucet).
 3. From `code/`, install dependencies and compile:
    - `npm install`
-   - `npx hardhat compile --config ../deployment/hardhat.config.ts`
+   - `npm run compile`
 4. Deploy:
-   - `npx hardhat run scripts/deploy.ts --network bscTestnet --config ../deployment/hardhat.config.ts`
+   - `npm run deploy:bscTestnet`
 5. Verify on BscScan:
-   - `npx hardhat verify --network bscTestnet --config ../deployment/hardhat.config.ts <DEPLOYED_CONTRACT_ADDRESS> <OWNER_ADDRESS>`
+   - `npm run verify:bscTestnet -- <DEPLOYED_CONTRACT_ADDRESS> <OWNER_ADDRESS>`
